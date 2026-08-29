@@ -33,7 +33,7 @@
       '<button class="btn ghost" data-act="cfg-import">' + UI.icon('ul', 16) + ' Importar JSON</button>' +
       '<button class="btn ghost" data-act="cfg-reset">' + UI.icon('trash', 16) + ' Restablecer ejemplo</button>' +
       '<button class="btn ghost" data-act="cfg-audit">' + UI.icon('checkc', 16) + ' Auditoría</button>' +
-      '</div></div>';
+      '</div><p class="backup-note"><strong>Consejo:</strong> exporta una copia de seguridad antes de cambiar de navegador o borrar sus datos. Tus rutinas se guardan sólo en este dispositivo.</p></div>';
 
     html += '<div class="cfg-card">' +
       '<div class="cfg-title">' + UI.icon('print', 18) + ' Impresión</div>' +

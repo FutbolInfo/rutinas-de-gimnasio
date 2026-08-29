@@ -668,8 +668,10 @@
     var bad = res.filter(function (r) { return !r.ok; });
     var body = UI.el('div', 'audit');
     res.forEach(function (r) {
-      body.appendChild(UI.el('div', 'audit-' + (r.ok ? 'ok' : 'bad'),
-        (r.ok ? UI.icon('check', 14) : UI.icon('x', 14)) + ' ' + UI.escapeHTML(r.name)));
+      var row = UI.el('div', 'audit-row audit-' + (r.ok ? 'ok' : 'bad'));
+      row.innerHTML = (r.ok ? UI.icon('check', 14) : UI.icon('x', 14)) +
+        '<div><strong>' + UI.escapeHTML(r.name) + '</strong><span>' + UI.escapeHTML(r.detalle || '') + '</span></div>';
+      body.appendChild(row);
     });
     UI.dialog({
       title: bad.length ? ('Auditoría — ' + bad.length + ' aviso(s)') : 'Auditoría correcta',

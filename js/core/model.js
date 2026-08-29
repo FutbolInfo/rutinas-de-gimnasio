@@ -232,6 +232,16 @@
     return vol;
   }
 
+  /* La configuración usa nombres completos ("intermedio"), mientras que la
+     tabla histórica de objetivos conserva claves compactas (p/i/a). Centralizar
+     esta traducción evita que cada vista tenga que conocer ese detalle. */
+  function volumeTarget(muscleId, level) {
+    var targets = VOLUME_TARGETS[muscleId];
+    if (!targets) return [0, 0];
+    var key = { principiante: 'p', intermedio: 'i', avanzado: 'a' }[level] || 'i';
+    return targets[key] || targets.i || [0, 0];
+  }
+
   function defaultSetsFor(tipo, dificultad) {
     if (tipo === 'fuerza') return dificultad >= 3 ? 5 : 4;
     if (tipo === 'resistencia') return dificultad >= 3 ? 4 : 3;
@@ -263,7 +273,7 @@
     muscleLabel, muscleSuper,
     emptySettings, newExercise, newSession, newSessionItem, newExerciseSet, emptyState,
     findExercise, findSession, findExerciseByName,
-    sessionVolume, weeklyVolume, defaultSetsFor,
+    sessionVolume, weeklyVolume, volumeTarget, defaultSetsFor,
     e1rm, suggestedLoad
   };
 })(this);

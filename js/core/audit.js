@@ -82,9 +82,8 @@
       else {
         var warn = 0;
         keys.forEach(function (k) {
-          var t = M.VOLUME_TARGETS[k];
-          if (!t) { warn++; return; }
-          var rango = t[state.settings.nivel] || t.i;
+          var rango = M.volumeTarget(k, state.settings.nivel);
+          if (!rango[1]) { warn++; return; }
           if (vol[k] > rango[1] * 1.35) warn++;
         });
         if (!warn) ok('volumen', 'Volumen semanal dentro de márgenes razonables.');

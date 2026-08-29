@@ -27,18 +27,28 @@
       '<div><strong>Semana de entrenamiento</strong>' +
       '<span class="sub">' + weekLabel(state) + ' · nivel ' + M.LEVELS[targetKey].label + '</span></div></div>' +
       '<div class="week-nav">' +
-      '<button class="btn ghost sm" data-act="w-prev">' + UI.icon('left', 16) + '</button>' +
+      '<button class="btn ghost sm" data-act="w-prev" aria-label="Semana anterior" title="Semana anterior">' + UI.icon('left', 16) + '</button>' +
       '<button class="btn ghost sm" data-act="w-this">Hoy</button>' +
-      '<button class="btn ghost sm" data-act="w-next">' + UI.icon('right', 16) + '</button>' +
+      '<button class="btn ghost sm" data-act="w-next" aria-label="Semana siguiente" title="Semana siguiente">' + UI.icon('right', 16) + '</button>' +
       '</div></div>';
 
-    html += '<div class="vol-bar">';
+    var tracked = 0, onTarget = 0;
+    M.MUSCLES.forEach(function (m) {
+      var amount = vol[m.id] || 0;
+      var target = M.volumeTarget(m.id, targetKey);
+      if (amount > 0) {
+        tracked++;
+        if (amount >= target[0] && amount <= target[1]) onTarget++;
+      }
+    });
+    html += '<div class="volume-summary">' +
+      (tracked ? onTarget + ' de ' + tracked + ' grupos entrenados dentro del objetivo' : 'Aún no hay grupos programados esta semana') +
+      '</div><div class="vol-bar">';
     M.MUSCLES.forEach(function (m) {
       var sets = vol[m.id] || 0;
-      var tgt = M.VOLUME_TARGETS[m.id] ? (M.VOLUME_TARGETS[m.id][targetKey] || [0, 0]) : [0, 0];
+      var tgt = M.volumeTarget(m.id, targetKey);
       var cls = sets === 0 ? 'empty' : (sets < tgt[0] ? 'low' : (sets > tgt[1] ? 'high' : 'ok'));
-      var pct = tgt[1] ? Math.round((sets / tgt[1]) * 100) : 0;
-      html += '<div class="vol-chip ' + cls + '" title="' + m.label + ': ' + sets + ' series (objetivo ' + tgt[0] + '-' + tgt[1] + ')">' +
+      html += '<div class="vol-chip ' + cls + '" aria-label="' + m.label + ': ' + sets + ' series; objetivo ' + tgt[0] + ' a ' + tgt[1] + '" title="' + m.label + ': ' + sets + ' series (objetivo ' + tgt[0] + '-' + tgt[1] + ')">' +
         '<span class="vl">' + m.label.slice(0, 4) + '</span><span class="vs">' + sets + '</span></div>';
     });
     html += '</div>';
@@ -57,8 +67,8 @@
           '<div class="sc-title"><span class="sc-grip" title="Arrastra a otro día">' + UI.icon('grip', 14) + '</span>' + UI.escapeHTML(ses.nombre) + '</div>' +
           '<div class="sc-meta">' + UI.escapeHTML(muslabs) + '</div>' +
           '<div class="sc-actions">' +
-          '<button class="mini" data-act="s-gym" data-sid="' + ses.id + '" title="Entrenar">' + UI.icon('play', 16) + '</button>' +
-          '<button class="mini" data-act="s-menu" data-sid="' + ses.id + '" title="Opciones">' + UI.icon('grip', 16) + '</button>' +
+          '<button class="mini" data-act="s-gym" data-sid="' + ses.id + '" aria-label="Entrenar ' + UI.escapeHTML(ses.nombre) + '" title="Entrenar">' + UI.icon('play', 16) + '</button>' +
+          '<button class="mini" data-act="s-menu" data-sid="' + ses.id + '" aria-label="Opciones de ' + UI.escapeHTML(ses.nombre) + '" title="Opciones">' + UI.icon('grip', 16) + '</button>' +
           '</div></div>';
       } else {
         html += '<div class="empty-day" data-act="s-new" data-day="' + i + '">' + UI.icon('plusc', 26) + '<span>Crear sesión</span></div>';

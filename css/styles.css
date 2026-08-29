@@ -113,6 +113,7 @@ textarea.input { resize: vertical; }
 .week-title .sub { color: var(--mut); font-size: 13px; }
 .week-nav { display: flex; gap: 6px; }
 
+.volume-summary { color: var(--mut); font-size: 13px; margin: 0 0 8px; }
 .vol-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
 .vol-chip {
   display: flex; flex-direction: column; align-items: center;
@@ -273,6 +274,7 @@ textarea.input { resize: vertical; }
 .cfg-title { display: flex; align-items: center; gap: 6px; font-weight: 700; margin-bottom: 8px; }
 .cfg-actions { display: grid; grid-template-columns: repeat(1, 1fr); gap: 8px; }
 @media (min-width: 640px) { .cfg-actions { grid-template-columns: repeat(2, 1fr); } }
+.backup-note { margin: 10px 0 0; color: var(--mut); font-size: 13px; line-height: 1.45; }
 
 /* ---- diálogos ---- */
 .modal {
@@ -304,9 +306,13 @@ textarea.input { resize: vertical; }
 .ex-detail h3 { margin: 0 0 8px; }
 .ex-detail p { margin: 8px 0; }
 
-.audit { display: grid; gap: 4px; }
-.audit-ok { color: var(--ok); display: flex; gap: 6px; align-items: center; font-size: 14px; }
-.audit-bad { color: var(--bad); display: flex; gap: 6px; align-items: center; font-size: 14px; }
+.audit { display: grid; gap: 8px; }
+.audit-row { display: flex; gap: 8px; align-items: flex-start; font-size: 14px; }
+.audit-row .ic { flex: none; margin-top: 2px; }
+.audit-row strong, .audit-row span { display: block; }
+.audit-row span { color: var(--mut); font-size: 13px; margin-top: 1px; }
+.audit-ok { color: var(--ok); }
+.audit-bad { color: var(--bad); }
 
 /* ---- snackbar ---- */
 #snackbar {
